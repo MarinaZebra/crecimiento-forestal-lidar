@@ -1,0 +1,38 @@
+# =====================================================================
+# Ejemplo real: Sierra del Ibío (Cantabria), eucaliptal
+# 2ª (2018) y 3ª (2023) cobertura LiDAR del PNOA.
+# Para una zona nueva parte de config/config_ejemplo.yml.
+# =====================================================================
+
+zona: "Sierra del Ibío (Cantabria) - eucaliptal"
+
+# Polígono de la zona de estudio (shp o gpkg)
+aoi: "datos/ibio/aoi/Parcela_bosque.shp"
+epsg: 25830                 # ETRS89 / UTM 30N (29N en Galicia occidental: 25829; Canarias: 32628)
+
+# Nubes LiDAR (.laz) de las dos fechas
+lidar_antigua:
+  carpeta: "datos/ibio/lidar/cob2"
+  patron: "IRC"             # usa solo ficheros cuyo nombre contenga esto ("" = todos)
+  asignar_crs: true         # true si los ficheros no traen el sistema de referencia
+lidar_reciente:
+  carpeta: "datos/ibio/lidar/cob3"
+  patron: ""
+  asignar_crs: false
+
+# Límites de propiedad para los rodales (opcional; "" = sin ellos)
+parcelas: "datos/ibio/rodales/parcelas_catastro.gpkg"
+campo_parcela: "localId"
+descargar_catastro: false   # true = descarga las parcelas del Catastro (paso 0)
+
+# Carpeta donde se guardan todos los resultados de esta zona
+salidas: "salidas/ibio"
+
+# Pasos a ejecutar: 0 catastro, 1 control de calidad, 2 preparación,
+# 3 altura dominante, 4 rodales. Los pasos ya hechos se reutilizan si sus
+# resultados existen (salvo rehacer: true).
+pasos: [1, 2, 3, 4]
+rehacer: false
+
+# Procesos en paralelo (1 si el ordenador tiene poca RAM)
+n_hilos: 2

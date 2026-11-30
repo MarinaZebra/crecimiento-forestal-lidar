@@ -1,0 +1,27 @@
+# Datos de entrada y resultados (no se suben)
+datos/
+datos_*/
+salidas*/
+
+# Nubes LiDAR e índices
+*.laz
+*.las
+*.lax
+
+# Rásters y vectoriales
+*.tif
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qix
+
+# Comprimidos
+*.zip
+
+# R
+.Rhistory
+.RData
+.Rproj.user/

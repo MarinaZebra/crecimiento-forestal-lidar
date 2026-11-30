@@ -1,0 +1,49 @@
+# =====================================================================
+# PLANTILLA de configuración para una zona de estudio nueva
+#
+# 1. Copia este archivo con el nombre de tu zona, p. ej. config/config_mizona.yml
+# 2. Cambia los valores marcados con  <-
+# 3. En ejecutar.R pon  CONFIG <- "config/config_mizona.yml"  y ejecútalo
+#
+# Todas las rutas son relativas a la carpeta del repositorio. La carpeta
+# datos/ no se sube a GitHub (ver .gitignore).
+# =====================================================================
+
+zona: "Mi zona de estudio"                        # <- nombre descriptivo (sale en los informes)
+
+# Polígono de la zona de estudio (.shp o .gpkg). Si es un .shp, deja junto
+# a él sus archivos .shx, .dbf y .prj.
+aoi: "datos/mizona/aoi/zona_estudio.shp"          # <-
+epsg: 25830          # <- ETRS89 / UTM 30N. Huso 29: 25829 | huso 31: 25831 | Canarias: 32628
+
+# Nubes LiDAR (.laz) de las dos fechas, cada una en su carpeta.
+# Se usan todos los .laz/.las de la carpeta cuyo nombre contenga "patron".
+lidar_antigua:                                    # p. ej. 2ª cobertura PNOA
+  carpeta: "datos/mizona/lidar/cob2"              # <-
+  patron: "IRC"        # la 2ª cobertura suele venir duplicada (-RGB / -IRC): usa solo una
+  asignar_crs: true    # true si el control de calidad (paso 1) dice "EPSG desconocido"
+lidar_reciente:                                   # p. ej. 3ª cobertura PNOA
+  carpeta: "datos/mizona/lidar/cob3"              # <-
+  patron: ""           # "" = todos los ficheros de la carpeta
+  asignar_crs: false
+
+# Límites de propiedad para los rodales (opcional).
+#   parcelas: ""  -> rodales solo a partir del LiDAR
+#   parcelas: "datos/mizona/rodales/parcelas_catastro.gpkg" + descargar_catastro: true
+#     -> el paso 0 descarga las parcelas del Catastro y las guarda ahí
+#        (no funciona en País Vasco ni Navarra, que tienen catastro propio)
+parcelas: ""
+campo_parcela: ""      # campo identificador de la parcela ("localId" en el Catastro)
+descargar_catastro: false
+
+# Carpeta de resultados de esta zona (una propia para cada zona)
+salidas: "salidas/mizona"                         # <-
+
+# Pasos a ejecutar: 0 catastro, 1 control de calidad, 2 preparación,
+# 3 altura dominante, 4 rodales. Para una zona nueva: [1, 2, 3, 4].
+# Los pasos 1 y 2 reutilizan lo ya calculado salvo con rehacer: true.
+pasos: [1, 2, 3, 4]
+rehacer: false
+
+# Procesos en paralelo (1 si el ordenador tiene poca RAM)
+n_hilos: 2

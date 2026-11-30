@@ -1,0 +1,35 @@
+# =====================================================================
+# Ejemplo real: Pinar de Valsaín (Segovia), Pinus sylvestris
+# Para una zona nueva parte de config/config_ejemplo.yml.
+# =====================================================================
+
+zona: "Pinar de Valsaín - Pinus sylvestris"
+
+# Polígono de la zona de estudio (shp o gpkg)
+aoi: "datos/valsain/aoi/zona_valsain.shp"
+epsg: 25830                                         # ETRS89 / UTM 30N
+
+# Nubes LiDAR (.laz) de las dos fechas
+lidar_antigua:
+  carpeta: "datos/valsain/lidar/cob2"
+  patron: "IRC"                # si vienen duplicadas (-RGB / -IRC), pon "IRC"
+  asignar_crs: true         # true si el control de calidad dice "EPSG desconocido"
+lidar_reciente:
+  carpeta: "datos/valsain/lidar/cob3"
+  patron: ""
+  asignar_crs: false
+
+# Sin límites de propiedad: rodales solo a partir del LiDAR
+parcelas: ""
+campo_parcela: ""
+descargar_catastro: false
+
+# Resultados de esta zona, separados de los de Ibío
+salidas: "salidas/valsain"
+
+# Pasos a ejecutar: 0 catastro, 1 control de calidad, 2 preparación,
+# 3 altura dominante, 4 rodales
+pasos: [1, 2, 3, 4]
+rehacer: false
+
+n_hilos: 2
